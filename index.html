@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INTACT-zero · Zero-Shot Sim-to-Real Robot Demonstrations</title>
+<meta name="description" content="Zero-shot sim-to-real hardware demonstrations of INTACT-zero with a ~18M-parameter policy trained on 500–1,000 simulated trajectories per task, with uncut 1× real-robot evaluations.">
+<meta property="og:title" content="INTACT-zero · Zero-Shot Sim-to-Real Demonstrations">
+<meta property="og:description" content="Compact ~18M-parameter policy trained purely in simulation and deployed zero-shot onto physical robots.">
+<meta property="og:image" content="https://roboparty.github.io/INTACT-Zero/media/posters/cotrain_poster.jpg">
+<meta name="theme-color" content="#fbfbfd">
+<link rel="icon" type="image/svg+xml" href="assets/brand/intact_zero_mark.svg?v=1">
+<link rel="stylesheet" href="assets/fonts/inter.css">
+<link rel="stylesheet" href="assets/css/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#tasks" data-zh="跳至真机演示">Skip to demonstrations</a>
+
+<header class="nav" id="nav">
+  <a class="lab nav-lab" href="https://github.com/Roboparty" target="_blank" rel="noopener"><img src="assets/brand/roboparty_lab.svg" alt="RoboParty Lab"></a>
+  <span class="nav-divider" aria-hidden="true"></span>
+  <a class="nav-mark" href="#top" aria-label="INTACT-zero, back to top"><img src="assets/brand/intact_zero_logo.svg?v=1" alt="INTACT-zero"></a>
+  <nav class="nav-sections" aria-label="Sections">
+    <a href="#top" class="active" data-zh="总览">Overview</a>
+    <a href="#tasks" data-zh="真机演示">Sim-to-Real Demos</a>
+    <a href="#cotrain" data-zh="联合训练">Co-Training</a>
+    <a href="#one-more-thing">One More Thing</a>
+    <a href="#rollouts" data-zh="完整录像">Uncut Archive</a>
+  </nav>
+  <div class="lang-switch" id="lang-switch" role="group" aria-label="Language" data-aria-zh="语言切换">
+    <button class="lang-btn" type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false">中文</button>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <a class="lab hero-lab" href="https://github.com/Roboparty" target="_blank" rel="noopener"><img src="assets/brand/roboparty_lab.svg" alt="RoboParty Lab"></a>
+        <div class="hero-eyebrow" data-zh="零样本 Sim-to-Real · 约 18M 模型">Zero-Shot Sim-to-Real · ~18M Model</div>
+        <h1 class="wordmark hero-mark"><span class="wm-in">IN</span><span class="wm-t">T</span><span class="wm-act">ACT</span><span class="wm-sub">-zero</span></h1>
+        <p class="tagline" data-zh="约 18M 轻量策略，零样本 Sim-to-Real 真机操控。">Zero-shot sim-to-real manipulation with a ~18M policy.</p>
+        <p class="subline" data-zh="采用约 18M 参数的紧凑模型，每项任务仅凭 500–1,000 条纯仿真轨迹从零训练（无预训练），零样本直接部署至真实机器人。">Trained purely in simulation from scratch (no pretraining) on 500–1,000 trajectories per task with a compact ~18M-parameter model, and deployed zero-shot onto physical robots.</p>
+        <div class="links">
+          <a class="btn primary" href="#tasks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-zh="观看真机演示">Watch Demos</span></a>
+          <a class="btn" href="#cotrain" data-zh="联合训练">Co-Training</a>
+          <a class="btn" href="#rollouts" data-zh="完整录像">Uncut Archive</a>
+        </div>
+      </div>
+
+      <div class="hero-mosaic" aria-label="Live task previews">
+        <a class="mosaic-tile" href="#task-jepa" data-task="jepa">
+          <video muted loop playsinline preload="none" data-loop poster="media/posters/jepa_preview_poster.jpg" data-src="media/previews/jepa_preview.mp4" aria-label="JEPA letter block arrangement preview"></video>
+          <span class="speed-hud sm"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时">Real-time</em></span>
+          <div class="mosaic-label"><span data-zh="JEPA 积木排列">JEPA Arrangement</span><span class="plat">Piper</span></div>
+        </a>
+        <a class="mosaic-tile" href="#task-cube" data-task="cube">
+          <video muted loop playsinline preload="none" data-loop poster="media/posters/cube_recovery_poster.jpg" data-src="media/previews/cube_recovery.mp4" aria-label="Bimanual Rubik's Cube face turn preview"></video>
+          <span class="speed-hud sm"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时">Real-time</em></span>
+          <div class="mosaic-label"><span data-zh="双臂拧魔方">Rubik’s Cube</span><span class="plat">Piper</span></div>
+        </a>
+        <a class="mosaic-tile" href="#task-pen" data-task="pen">
+          <video muted loop playsinline preload="none" data-loop poster="media/posters/pen_preview_poster.jpg" data-src="media/previews/pen_preview.mp4" aria-label="Upright whiteboard marker insertion preview"></video>
+          <span class="speed-hud sm"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时">Real-time</em></span>
+          <div class="mosaic-label"><span data-zh="白板笔插杯">Marker Insertion</span><span class="plat">Piper</span></div>
+        </a>
+        <a class="mosaic-tile" href="#task-airpods" data-task="airpods">
+          <video muted loop playsinline preload="none" data-loop poster="media/posters/airpods_preview_poster.jpg?v=1" data-src="media/previews/airpods_preview.mp4?v=1" aria-label="AirPods case insertion preview"></video>
+          <span class="speed-hud sm"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时">Real-time</em></span>
+          <div class="mosaic-label"><span data-zh="AirPods 耳机入仓">AirPods Insertion</span><span class="plat">Luna V3</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section kpis-band" aria-label="Demonstration overview">
+    <div class="wrap">
+      <div class="kpis" role="list">
+        <div class="kpi" role="listitem">
+          <span class="kpi-v">~18M</span>
+          <span class="kpi-l" data-zh="模型参数量">Model parameters</span>
+          <span class="kpi-c" data-zh="直接部署在真实机器人硬件上的轻量级策略">Compact policy deployed directly on physical robot hardware</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <span class="kpi-v" data-zh="零样本">Zero&#8209;Shot</span>
+          <span class="kpi-l" data-zh="Sim-to-Real 迁移">Sim-to-real transfer</span>
+          <span class="kpi-c" data-zh="纯仿真环境训练，零真实数据微调直上真机">Trained purely in simulation with zero real-world fine-tuning</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <span class="kpi-v">500&#8211;1,000</span>
+          <span class="kpi-l" data-zh="仿真训练数据">Simulation trajectories</span>
+          <span class="kpi-c" data-zh="每项任务仅用 500–1,000 条纯仿真轨迹，零真机数据">Pure simulation demos per task with zero real-world data</span>
+        </div>
+        <div class="kpi" role="listitem">
+          <span class="kpi-v">~5&#8239;ms</span>
+          <span class="kpi-l" data-zh="RTX 5060 推理延迟">RTX 5060 inference latency</span>
+          <span class="kpi-c" data-zh="在消费级 RTX 5060 GPU 上实现低延迟实时推理">Low-latency policy inference on a consumer RTX 5060 GPU</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="tasks">
+    <div class="wrap">
+      <div class="wrap narrow center">
+        <p class="eyebrow" data-zh="零样本 Sim-to-Real 真机演示">Zero-Shot Sim-to-Real Demonstrations</p>
+        <h2 data-zh="面向富接触操作任务的直接 Sim-to-Real 迁移。">Direct sim-to-real transfer across contact-rich tasks.</h2>
+        <div class="tabs" id="task-tabs" role="tablist" aria-label="Filter demonstrations">
+          <button role="tab" type="button" aria-selected="true" data-tab="all" data-zh="全部演示">All Demos</button>
+          <button role="tab" type="button" aria-selected="false" data-tab="jepa" data-zh="JEPA 积木排列">JEPA Arrangement</button>
+          <button role="tab" type="button" aria-selected="false" data-tab="cube" data-zh="双臂拧魔方">Rubik’s Cube</button>
+          <button role="tab" type="button" aria-selected="false" data-tab="pen" data-zh="白板笔插杯">Marker Insertion</button>
+          <button role="tab" type="button" aria-selected="false" data-tab="airpods" data-zh="AirPods 入仓">AirPods Insertion</button>
+        </div>
+      </div>
+
+      <div class="task-grid" id="task-grid">
+
+        <article class="task-card" id="task-jepa" data-task="jepa">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/jepa_preview_poster.jpg" data-src="media/previews/jepa_preview.mp4" aria-label="JEPA letter block arrangement loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:41">Real-time · 0:41</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="jepa" aria-label="Open uncut JEPA rollout" data-zh="完整版 19:37 ↗">Watch 19:37 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="JEPA 字母积木排列">JEPA Letter Block Arrangement</h3>
+            <div class="task-actions">
+              <span class="chip teal" data-zh="双臂 Piper">Dual-Arm Piper</span>
+              <div class="task-btns">
+                <button class="sim-btn" type="button" data-open-rollout="jepa_sim" data-zh="仿真数据 ↗">Sim Data ↗</button>
+                <button class="full-btn" type="button" data-open-rollout="jepa" data-zh="无剪辑长视频 (19:37) ↗">Uncut Eval (19:37) ↗</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="task-card" id="task-cube" data-task="cube">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/cube_oneshot_poster.jpg" data-src="media/previews/cube_oneshot.mp4" aria-label="Bimanual Rubik's Cube face turn loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:22">Real-time · 0:22</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="cube" aria-label="Open uncut Rubik's Cube rollout" data-zh="完整版 20:11 ↗">Watch 20:11 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="双臂协同魔方单面旋转">Bimanual Rubik’s Cube Face Turn</h3>
+            <div class="task-actions">
+              <span class="chip teal" data-zh="双臂 Piper">Dual-Arm Piper</span>
+              <div class="task-btns">
+                <button class="sim-btn" type="button" data-open-rollout="cube_sim" data-zh="仿真数据 ↗">Sim Data ↗</button>
+                <button class="full-btn" type="button" data-open-rollout="cube" data-zh="无剪辑长视频 (20:11) ↗">Uncut Eval (20:11) ↗</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="task-card" id="task-pen" data-task="pen">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/pen_preview_poster.jpg" data-src="media/previews/pen_preview.mp4" aria-label="Upright whiteboard marker insertion loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:35">Real-time · 0:35</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="pen" aria-label="Open uncut Marker Insertion rollout" data-zh="完整版 11:50 ↗">Watch 11:50 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="白板笔立式插杯">Upright Whiteboard Marker Insertion</h3>
+            <div class="task-actions">
+              <span class="chip teal" data-zh="双臂 Piper">Dual-Arm Piper</span>
+              <div class="task-btns">
+                <button class="sim-btn" type="button" data-open-rollout="pen_sim" data-zh="仿真数据 ↗">Sim Data ↗</button>
+                <button class="full-btn" type="button" data-open-rollout="pen" data-zh="无剪辑长视频 (11:50) ↗">Uncut Eval (11:50) ↗</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="task-card" id="task-airpods" data-task="airpods">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/airpods_preview_poster.jpg?v=1" data-src="media/previews/airpods_preview.mp4?v=1" aria-label="AirPods case insertion loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:22">Real-time · 0:22</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="airpods" aria-label="Open uncut AirPods rollout" data-zh="完整版 3:37 ↗">Watch 3:37 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="AirPods 耳机精细入仓合盖">Fine-Grained AirPods Case Insertion</h3>
+            <div class="task-actions">
+              <span class="chip teal">Luna V3</span>
+              <div class="task-btns">
+                <button class="sim-btn" type="button" data-open-rollout="airpods_sim" data-zh="仿真数据 ↗">Sim Data ↗</button>
+                <button class="full-btn" type="button" data-open-rollout="airpods" data-zh="无剪辑长视频 (3:37) ↗">Uncut Eval (3:37) ↗</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cotrain">
+    <div class="wrap">
+      <div class="wrap narrow center">
+        <p class="eyebrow" data-zh="单策略多任务联合训练 · 零样本 Sim-to-Real">Single-Policy Co-Training · Zero-Shot Sim-to-Real</p>
+        <h2><span data-zh="一套约 18M 策略，联合训练，一镜到底。">One ~18M policy,</span><br class="en-only"><span data-zh="">co&#8209;trained, one continuous take.</span></h2>
+        <div class="tabs" id="cotrain-tabs" role="tablist" aria-label="Select co-training recording">
+          <button role="tab" type="button" aria-selected="true" data-version="full" data-zh="一镜到底完整版 (06:42)">Full Uncut Take (06:42)</button>
+          <button role="tab" type="button" aria-selected="false" data-version="short" data-zh="精华速览 (01:34)">Quick Overview (01:34)</button>
+        </div>
+      </div>
+
+      <div class="cotrain-layout">
+        <div>
+          <figure class="film-card">
+            <div class="film-stage">
+              <video id="cotrain-video" controls playsinline preload="metadata" poster="media/posters/cotrain_poster.jpg?v=1" src="media/rollouts/cotrain_3tasks.mp4" aria-label="Single co-trained policy executing three tasks continuously on dual-arm Piper"></video>
+              <div class="speed-hud" id="cotrain-speed-hud" aria-live="polite">
+                <i class="speed-dot" aria-hidden="true"></i>
+                <b class="speed-rate">1×</b>
+                <span class="speed-sep" aria-hidden="true"></span>
+                <span class="speed-mode" data-zh="实时原速">Real-time</span>
+              </div>
+            </div>
+            <div class="player-bar">
+              <div class="player-meta">
+                <b id="cotrain-meta-badge">Uncut Multi-Trial · 06:42</b>
+                <span id="cotrain-meta-res" data-zh="双臂松灵 Piper · 1280×720">Dual-Arm AgileX Piper · 1280×720</span>
+              </div>
+              <div class="speed-group" id="cotrain-speeds" role="group" aria-label="Playback speed">
+                <button class="speed-btn" type="button" data-rate="1" aria-pressed="true">1×</button>
+                <button class="speed-btn" type="button" data-rate="2" aria-pressed="false">2×</button>
+                <button class="speed-btn" type="button" data-rate="4" aria-pressed="false">4×</button>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <ol class="steps" id="cotrain-steps" aria-label="Task segments in co-trained rollout">
+          <li>
+            <button class="step-btn active" type="button" data-start="2" data-end="137" aria-current="true">
+              <span class="step-time">00:02 – 02:17</span>
+              <h3>Bimanual Rubik’s Cube Face Turn</h3>
+            </button>
+          </li>
+          <li>
+            <button class="step-btn" type="button" data-start="149" data-end="232" aria-current="false">
+              <span class="step-time">02:29 – 03:52</span>
+              <h3>Upright Marker Insertion</h3>
+            </button>
+          </li>
+          <li>
+            <button class="step-btn" type="button" data-start="245" data-end="401" aria-current="false">
+              <span class="step-time">04:05 – 06:42</span>
+              <h3>JEPA Letter Arrangement</h3>
+            </button>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="one-more-thing">
+    <div class="wrap">
+      <div class="wrap narrow center">
+        <h2>One more thing.</h2>
+      </div>
+
+      <div class="task-grid recovery-grid">
+
+        <article class="task-card" id="recovery-cube">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/cube_recovery_poster.jpg" data-src="media/previews/cube_recovery.mp4" aria-label="Rubik's Cube autonomous re-grasp and retry loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:39">Real-time · 0:39</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="cube_recovery" aria-label="Inspect Rubik's Cube re-grasp and retry clip" data-zh="查看 0:39 ↗">Inspect 0:39 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="魔方自主重抓与二次拧转">Rubik’s Cube Autonomous Re-Grasp &amp; Retry</h3>
+            <div class="task-actions">
+              <span class="chip teal" data-zh="双臂 Piper">Dual-Arm Piper</span>
+              <button class="full-btn" type="button" data-open-rollout="cube_recovery" data-zh="查看片段 (0:39) ↗">Inspect Clip (0:39) ↗</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="task-card" id="recovery-jepa">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/jepa_tracking_poster.jpg" data-src="media/previews/jepa_tracking.mp4" aria-label="JEPA block tracking under live human perturbation loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:32">Real-time · 0:32</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="jepa_tracking" aria-label="Inspect JEPA live tracking clip" data-zh="查看 0:32 ↗">Inspect 0:32 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="人为干扰下的 JEPA 积木实时追踪">JEPA Block Tracking Under Human Perturbation</h3>
+            <div class="task-actions">
+              <span class="chip teal" data-zh="双臂 Piper">Dual-Arm Piper</span>
+              <div class="task-btns">
+                <button class="btn sm" type="button" data-open-rollout="jepa" data-start="990" data-zh="完整版 (16:30) ↗">Uncut (16:30) ↗</button>
+                <button class="full-btn" type="button" data-open-rollout="jepa_tracking" data-zh="查看片段 (0:32) ↗">Inspect Clip (0:32) ↗</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="task-card" id="recovery-cube-inair">
+          <div class="task-media">
+            <video muted loop playsinline preload="none" data-loop poster="media/posters/cube_inair_recovery_poster.jpg" data-src="media/previews/cube_inair_recovery.mp4" aria-label="Rubik's Cube in-air continuous re-grasp and face turn loop"></video>
+            <span class="speed-hud"><i class="speed-dot" aria-hidden="true"></i><b>1×</b><span class="speed-sep" aria-hidden="true"></span><em data-zh="实时 · 0:42">Real-time · 0:42</em></span>
+            <button class="expand-btn" type="button" data-open-rollout="cube_inair_recovery" aria-label="Inspect Rubik's Cube in-air continuous re-grasp clip" data-zh="查看 0:42 ↗">Inspect 0:42 ↗</button>
+          </div>
+          <div class="task-body">
+            <h3 data-zh="魔方出错后自主连转纠错">Rubik’s Cube Autonomous Multi-Turn Error Correction</h3>
+            <div class="task-actions">
+              <span class="chip teal" data-zh="双臂 Piper">Dual-Arm Piper</span>
+              <button class="full-btn" type="button" data-open-rollout="cube_inair_recovery" data-zh="查看片段 (0:42) ↗">Inspect Clip (0:42) ↗</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rollouts">
+    <div class="wrap">
+      <div class="wrap narrow center">
+        <p class="eyebrow" data-zh="完整录像归档">Uncut Archive</p>
+        <h2 data-zh="全部无剪辑实测长视频，随时核验。">Every full-length recording, ready to inspect.</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption><b data-zh="真机实测录像列表">Real-world rollout recordings</b><span data-zh=" — 全部视频均为支持任意拖动跳转的 H.264/AAC MP4 原速录像。"> — all videos served as browser-compatible H.264/AAC MP4 files with byte-range seeking.</span></caption>
+          <thead>
+            <tr>
+              <th data-zh="录像名称">Recording</th>
+              <th data-zh="任务设定">Setting</th>
+              <th data-zh="机器人本体">Robot Platform</th>
+              <th data-zh="时长">Duration</th>
+              <th data-zh="操作">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-zh="JEPA 字母积木排列">JEPA Letter Block Arrangement</td>
+              <td data-zh="单任务">Single-Task</td>
+              <td data-zh="双臂 Piper">Dual-Arm Piper</td>
+              <td class="mono">19:37 <span class="rate-pill">1×</span></td>
+              <td><button class="btn sm" type="button" data-open-rollout="jepa" data-zh="打开播放器">Open Player</button></td>
+            </tr>
+            <tr>
+              <td data-zh="双臂协同魔方单面旋转">Bimanual Rubik’s Cube Face Turn</td>
+              <td data-zh="单任务">Single-Task</td>
+              <td data-zh="双臂 Piper">Dual-Arm Piper</td>
+              <td class="mono">20:11 <span class="rate-pill">1×</span></td>
+              <td><button class="btn sm" type="button" data-open-rollout="cube" data-zh="打开播放器">Open Player</button></td>
+            </tr>
+            <tr>
+              <td data-zh="白板笔立式插杯">Upright Marker Insertion</td>
+              <td data-zh="单任务">Single-Task</td>
+              <td data-zh="双臂 Piper">Dual-Arm Piper</td>
+              <td class="mono">11:50 <span class="rate-pill">1×</span></td>
+              <td><button class="btn sm" type="button" data-open-rollout="pen" data-zh="打开播放器">Open Player</button></td>
+            </tr>
+            <tr>
+              <td data-zh="AirPods 耳机精细入仓合盖">AirPods Case Insertion</td>
+              <td data-zh="单任务">Single-Task</td>
+              <td>Luna V3</td>
+              <td class="mono">03:37 <span class="rate-pill">1×</span></td>
+              <td><button class="btn sm" type="button" data-open-rollout="airpods" data-zh="打开播放器">Open Player</button></td>
+            </tr>
+            <tr>
+              <td data-zh="三任务单策略联合训练">3-Task Co-Trained Policy</td>
+              <td data-zh="单策略多任务">Single-Policy Multi-Task</td>
+              <td data-zh="双臂 Piper">Dual-Arm Piper</td>
+              <td class="mono">06:42 <span class="rate-pill">1×</span></td>
+              <td><button class="btn sm" type="button" data-open-rollout="cotrain" data-zh="打开播放器">Open Player</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-notes" data-zh="所有录像均为约 18M 参数策略零样本 Sim-to-Real 自主执行的 1× 原始倍速实录（可在播放器中切换 1× / 2× / 4× 倍速快速浏览长视频）。">All recordings show autonomous zero-shot sim-to-real execution of ~18M-parameter policies at 1× real-time speed (use 1× / 2× / 4× controls in the player to inspect long takes).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="video-lightbox" aria-label="Video player">
+  <div class="lb-head">
+    <div class="lb-title-group">
+      <h3 id="lb-title">Recording</h3>
+      <div class="lb-meta" id="lb-meta"></div>
+    </div>
+    <button class="lb-close" type="button" aria-label="Close player" data-aria-zh="关闭播放器">×</button>
+  </div>
+  <div class="lb-video-wrap">
+    <video id="lb-video" controls playsinline preload="metadata"></video>
+    <div class="speed-hud" id="lb-speed-hud" aria-live="polite">
+      <i class="speed-dot" aria-hidden="true"></i>
+      <b class="speed-rate">1×</b>
+      <span class="speed-sep" aria-hidden="true"></span>
+      <span class="speed-mode" data-zh="实时原速">Real-time</span>
+    </div>
+  </div>
+  <div class="lb-foot">
+    <div class="lb-chapters" id="lb-chapters" hidden></div>
+    <div class="speed-group" id="lb-speeds" role="group" aria-label="Playback speed">
+      <button class="speed-btn" type="button" data-rate="1" aria-pressed="true">1×</button>
+      <button class="speed-btn" type="button" data-rate="2" aria-pressed="false">2×</button>
+      <button class="speed-btn" type="button" data-rate="4" aria-pressed="false">4×</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="lab" href="https://github.com/Roboparty" target="_blank" rel="noopener"><img src="assets/brand/roboparty_lab.svg" alt="RoboParty Lab"></a>
+    <p><span class="wordmark footer-mark"><span class="wm-in">IN</span><span class="wm-t">T</span><span class="wm-act">ACT</span><span class="wm-sub">-zero</span></span><span data-zh=" · 零样本真机实测演示"> · Real-world robot demonstrations.</span></p>
+    <a href="#top" data-zh="返回顶部 ↑">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=1"></script>
+</body>
+</html>

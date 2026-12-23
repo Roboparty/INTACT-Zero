@@ -1,0 +1,63 @@
+name: Publish demo page
+
+on:
+  public:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  package:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll _site/
+          cp -r assets media _site/
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: _site
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Wait for GitHub Pages enablement
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 24); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" \
+              -H "Authorization: Bearer ${GH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/pages")
+            if [ "$code" = "200" ]; then
+              echo "GitHub Pages is enabled."
+              exit 0
+            fi
+            echo "Attempt ${i}/24: Pages not enabled yet (HTTP ${code}), waiting 5s..."
+            sleep 5
+          done
+          echo "::warning::GitHub Pages still not enabled after 2 minutes. Open https://github.com/${{ github.repository }}/settings/pages and set Source -> GitHub Actions."
+      - name: Deploy site
+        id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
